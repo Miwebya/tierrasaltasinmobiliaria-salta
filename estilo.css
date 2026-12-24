@@ -1,0 +1,200 @@
+@font-face {
+  font-family: "EB Garamond";
+  src: url("assets/fuentes/eb-garamond-500-600-latin.woff2") format("woff2");
+  font-weight: 500 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fuentes/barlow-400-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Barlow";
+  src: url("assets/fuentes/barlow-600-latin.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Los colores bajan como en el logo: bruma, monte y tierra. */
+:root {
+  --bruma: #E0E6E2;
+  --claro: #F5F8F6;
+  --monte: #27503A;
+  --tierra: #674225;
+  --tinta: #20332A;
+}
+
+body {
+  background: var(--bruma);
+  color: var(--tinta);
+  font: 400 1.125rem/1.5 "Barlow", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+h1, h2, h3 {
+  font-family: "EB Garamond", Georgia, serif;
+  font-weight: 500;
+  text-wrap: balance;
+}
+h1 {
+  color: var(--tierra);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+}
+h3 {
+  margin: 0;
+  font-size: 1.625rem;
+  line-height: 1.15;
+}
+p { max-width: 36em; text-wrap: pretty; }
+
+/* Cabecera y portada */
+.cabecera .mw-logo {
+  width: 128px;
+  height: auto;
+}
+.bajada { font-size: 1.1875rem; }
+
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: start;
+  box-sizing: border-box;
+  min-height: 56px;
+  padding: var(--mw-espacio-2) var(--mw-espacio-4);
+  background: var(--monte);
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.boton:hover { background: #193828; }
+.boton:focus-visible { outline: 3px solid var(--tierra); outline-offset: 4px; }
+.boton--claro { background: var(--bruma); color: var(--monte); }
+.boton--claro:hover { background: #fff; }
+.boton--claro:focus-visible { outline-color: #fff; }
+
+/* La proporción y el foco dejan solo la vista de Salta, sin el logo ni la franja de la placa. */
+.vista {
+  height: auto;
+  max-width: 1080px;
+  aspect-ratio: 36 / 29;
+  object-fit: cover;
+  object-position: 50% 75%;
+}
+
+/* Operaciones */
+.operaciones { background: var(--claro); }
+.operaciones h2, .operaciones h3 { color: var(--monte); }
+
+.operacion {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  background: #fff;
+}
+.operacion__texto {
+  min-width: 0;
+  display: grid;
+  align-content: start;
+  gap: var(--mw-espacio-1);
+  padding: var(--mw-espacio-2);
+}
+.operacion__texto p { margin: 0; font-size: 1.0625rem; line-height: 1.45; }
+
+.escena {
+  position: relative;
+  min-height: 128px;
+  overflow: hidden;
+  background: var(--monte);
+}
+.escena svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tierra { fill: var(--tierra); }
+.trazo, .suelo {
+  fill: none;
+  stroke: var(--bruma);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+/* Inversiones: la montaña del logo apoya sobre la tierra del cierre. */
+.invertir {
+  padding-bottom: 0;
+  background: var(--monte);
+  color: var(--bruma);
+}
+.invertir h2 { max-width: 15em; color: #fff; }
+/* La ladera ocupa el ancho del contenido y apoya en el cierre. */
+.ladera { height: 200px; }
+.ladera svg { display: block; width: 100%; height: 100%; }
+.ladera .trazo { stroke-width: 4; }
+.barras, .base { fill: var(--bruma); }
+
+/* Cierre */
+.cierre { background: var(--tierra); color: #F0F3F1; }
+.cierre h2 { color: #fff; }
+.datos { border-top: 1px solid #B9A08C; }
+.datos > div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: var(--mw-espacio-2);
+  padding: var(--mw-espacio-2) 0;
+  border-bottom: 1px solid #B9A08C;
+}
+.datos dd { margin: 0; font-weight: 600; }
+
+@media (min-width: 768px) {
+  .cabecera .mw-logo { width: 144px; }
+  .bajada { font-size: 1.3125rem; }
+}
+@media (min-width: 768px) {
+  .operacion {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .ladera { height: auto; aspect-ratio: 1440 / 340; }
+}
+@media (min-width: 1000px) {
+  .escena { min-height: 0; aspect-ratio: 2 / 1; }
+  .operacion__texto { padding: var(--mw-espacio-3); }
+}
+@media (min-width: 768px) and (max-width: 999px) {
+  h3 { font-size: 1.375rem; }
+}
+
+/* El trazo se dibuja y las barras crecen desde el suelo. */
+@media (prefers-reduced-motion: no-preference) {
+  .boton { transition: background-color .2s; }
+
+  .mw-aparecio .trazo {
+    stroke-dasharray: 1;
+    animation: dibujar 1.1s cubic-bezier(.6, 0, .2, 1) backwards;
+  }
+  .operacion:nth-child(2) .trazo { animation-delay: .15s; }
+  .operacion:nth-child(3) .trazo { animation-delay: .3s; }
+  .operacion:nth-child(4) .trazo { animation-delay: .45s; }
+
+  .ladera.mw-aparecio .barras rect {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: crecer .9s cubic-bezier(.2, .8, .3, 1) .5s backwards;
+  }
+  .ladera.mw-aparecio .barras rect:nth-child(3n + 2) { animation-delay: .65s; }
+  .ladera.mw-aparecio .barras rect:nth-child(3n) { animation-delay: .8s; }
+  .ladera.mw-aparecio .barras rect:nth-child(7) { animation-delay: 1s; }
+}
+@keyframes dibujar { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes crecer { from { transform: scaleY(0); } to { transform: scaleY(1); } }

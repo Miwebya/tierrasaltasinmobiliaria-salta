@@ -1,0 +1,104 @@
+:root {
+  --mw-espacio-1: 8px;
+  --mw-espacio-2: 16px;
+  --mw-espacio-3: 24px;
+  --mw-espacio-4: 32px;
+  --mw-espacio-5: 48px;
+  --mw-espacio-6: 64px;
+  --mw-margen: var(--mw-espacio-3);
+  --mw-ancho: 1200px;
+  --mw-aire: var(--mw-espacio-5);
+  --mw-hueco: var(--mw-espacio-3);
+  --mw-columnas: 1;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --mw-margen: var(--mw-espacio-4);
+    --mw-aire: var(--mw-espacio-6);
+    --mw-columnas: 12;
+  }
+}
+
+body { margin: 0; }
+
+.mw-seccion {
+  box-sizing: border-box;
+  position: relative;
+  margin: 0;
+  padding: var(--mw-aire) 0;
+}
+
+.mw-contenido {
+  box-sizing: border-box;
+  width: min(var(--mw-ancho), 100% - 2 * var(--mw-margen));
+  margin: 0 auto;
+  padding: 0;
+}
+
+.mw-contenido, .mw-encabezado, .mw-pila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--mw-hueco);
+  text-align: left;
+}
+
+.mw-encabezado > *, .mw-pila > *, .mw-contenido > * { margin: 0; }
+
+.mw-grilla {
+  --mw-span: var(--mw-columnas);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  gap: var(--mw-hueco);
+}
+
+@media (min-width: 768px) {
+  .mw-mitades { --mw-span: 6; }
+  .mw-tercios { --mw-span: 4; }
+  .mw-cuartos { --mw-span: 3; }
+}
+
+.mw-grilla > * {
+  box-sizing: border-box;
+  min-width: 0;
+  flex: 0 0 calc((100% + var(--mw-hueco)) * var(--mw-span) / var(--mw-columnas) - var(--mw-hueco));
+  margin: 0;
+}
+
+.mw-logo {
+  display: block;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.mw-a-sangre {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mw-seccion > .mw-a-sangre + .mw-contenido { position: relative; }
+
+@media (min-width: 768px) {
+  .mw-mitades > .mw-foto-borde {
+    box-sizing: content-box;
+    padding-right: max(var(--mw-margen), (100vw - var(--mw-ancho)) / 2);
+    margin-right: calc(-1 * max(var(--mw-margen), (100vw - var(--mw-ancho)) / 2));
+  }
+}
+
+.mw-foto-borde > :is(img, video, picture),
+.mw-foto-borde > picture > img {
+  display: block;
+  width: 100%;
+}
+@media (min-width: 768px) {
+  .mw-foto-borde > :is(img, video, picture) {
+    width: calc(100% + max(var(--mw-margen), (100vw - var(--mw-ancho)) / 2));
+  }
+}
